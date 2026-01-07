@@ -60,12 +60,15 @@ export function AssetCard({ asset, data }: AssetCardProps) {
                 </div>
 
                 {/* Bottom Row: Sparkline */}
-                <div className="h-12 w-full mt-auto">
-                    {data.history && data.history.length > 0 ? (
-                        <Sparkline data={data.history} isPositive={isPositive} />
-                    ) : (
-                        <div className="h-full w-full bg-slate-50 rounded-lg" />
-                    )}
+                <div className="w-full mt-auto">
+                    <div className="text-[10px] text-slate-400 font-medium mb-1 pl-1">7日走势</div>
+                    <div className="h-12 w-full">
+                        {data.history && data.history.length > 0 ? (
+                            <Sparkline data={data.history} isPositive={isPositive} />
+                        ) : (
+                            <div className="h-full w-full bg-slate-50 rounded-lg" />
+                        )}
+                    </div>
                 </div>
             </CardContent>
         </Card>

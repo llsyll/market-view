@@ -1,6 +1,6 @@
 'use client';
 
-import { AreaChart, Area, ResponsiveContainer, YAxis, Tooltip } from 'recharts';
+import { AreaChart, Area, ResponsiveContainer, YAxis, XAxis, CartesianGrid } from 'recharts';
 
 interface SparklineProps {
     data: number[];
@@ -19,14 +19,15 @@ export function Sparkline({ data, isPositive = true }: SparklineProps) {
     return (
         <div className="h-full w-full min-h-[40px]">
             <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={chartData}>
+                <AreaChart data={chartData} margin={{ top: 5, right: 5, bottom: 5, left: 5 }}>
                     <defs>
                         <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
                             <stop offset="5%" stopColor={color} stopOpacity={0.3} />
                             <stop offset="95%" stopColor={color} stopOpacity={0} />
                         </linearGradient>
                     </defs>
-                    {/* Hide Axis but keep domain automatic to fit the curve */}
+                    <CartesianGrid horizontal={false} vertical={true} strokeDasharray="3 3" stroke="#94a3b8" opacity={0.4} />
+                    <XAxis dataKey="i" hide />
                     <YAxis domain={['dataMin', 'dataMax']} hide />
                     <Area
                         type="monotone"
